@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{%  static 'bootstrap5/css/bootstrap.min.css'  %}">
+
+    <link rel="stylesheet" href="{%  static 'css/style.css'  %}">
+    <script src="{%  static  'js/script.js'  %}"></script>
+
+</head>
+<body>
+    project2
+
+    
+    <img src="{%  static 'images/user4.jpg'  %}" width="100" heigt="100" alt="" srcset="">
+
+    <a href="/Aboutus">Aboutus</a>
+    <a href="/Contactus">Contactus</a>
+
+    {{student}}
+    <br>
+    regno={{student.regno}}
+    <br>
+    name={{student.name}}
+    <br>
+    age={{student.age}}
+    <script src="{%  static 'bootstrap5/js/bootstrap.bundle.min.js'   %}"></script>
+</body>
+</html>
