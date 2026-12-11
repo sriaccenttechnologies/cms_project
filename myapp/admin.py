@@ -1,4 +1,10 @@
 from django.contrib import admin
-from.models import custom_user
+from django.apps import apps
+from django.contrib.admin.sites import AlreadyRegistered
+from.models import *
 
-admin.site.register(custom_user)
+for model in apps.get_models():
+    try:
+        admin.site.register(model)
+    except admin.sites.AlreadyRegistered:
+        pass

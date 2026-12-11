@@ -19,10 +19,17 @@ from django.urls import path,include
 
 from django .conf import settings 
 from django.conf.urls.static import static
+from myapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("__reload__/", include("django_browser_reload.urls")),
+
+    path('user_register/',views.user_register,name='user_register'),
+    path('user_login/',views.user_login,name='user_login'),
+    path('user_logout/',views.user_logout,name='user_logout'),
+    path('admin_dashboard/',views.admin_dashboard,name='admin_dashboard'),
+    path('student_dashboard/',views.student_dashboard,name='student_dashboard'),
 
      
 ]

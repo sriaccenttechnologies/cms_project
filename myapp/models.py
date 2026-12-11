@@ -9,3 +9,6 @@ class  custom_user(AbstractUser):
         return self.username
 
 
+
+
+
