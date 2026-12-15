@@ -1,4 +1,6 @@
+{% load static %}
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -6,13 +8,14 @@
     <title>Document</title>
 </head>
 <body>
-    {% if messages  %}
     
-    {% for message in messages  %}
-        
+    {% if messages %}
+    {% for message in  messages %}
     {{message}}
     {% endfor %}
     {% endif %}
+
+   
 
     <h2>Save Student Information</h2>
     <form action="" method="post" enctype="multipart/form-data">
@@ -38,10 +41,23 @@
         mobileno : <input type="text" name="mobileno" id="mobileno"><br><br>
         Email: <input type="email" name="email" id="email"><br><br>
         address : <textarea name="address" id="address"></textarea><br><br>
-        photo: <input type="file" name="photo" id="photo" accept="image/* "><br><br>
+        photo: <input type="file" name="photo" id="photo" accept="image/* " onchange="preview_photo()"><br><br>
+
+        <img src="{% static 'images/empty_user_image.jpg' %}" alt="" id="preview" srcset="" width="150" height="150">
 
         <input type="submit" value="save">
-
     </form>
+
+    <script>
+        function preview_photo()
+        {
+            const file=document.getElementById('photo').files[0];
+            const preview=document.getElementById('preview');
+            if(file)
+            {
+                preview.src=URL.createObjectURL(file);
+            }
+        }
+    </script>
 </body>
 </html>

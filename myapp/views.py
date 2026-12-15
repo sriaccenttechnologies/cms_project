@@ -7,7 +7,7 @@ from django.db import transaction
 from django.contrib import messages
 from.models import *
 
-User=get_user_model()
+User=get_user_model() #'custom_user'
 
 def user_register(request):
     if request.method=="POST":
@@ -63,14 +63,12 @@ def save_student_model(request):
      if request.method=="POST":
         try:
             with transaction.atomic():
-                last_student=student_model.objects.select_for_update().order_by('-regno').first()
-                last_student=last_student
+                last_student=student_model.objects.order_by('-regno').first()
+               
                 if last_student:
                     regno=last_student.regno+1
                 else:
                     regno=1001
-
-                print(regno)
 
                 name=request.POST.get('name')
                 dob=request.POST.get('dob')
@@ -94,20 +92,15 @@ def save_student_model(request):
                     address=address,
                     photo=photo
                 )
-                
-                username=str(student.regno)
-                password=str(student.name)
-                
-                user=User.objects.create_user(username=username,password=password,role='student')
-                print('saved')
-                student.user=user
                 student.save()
                 
+                user=User.objects.create_user(username=str(regno),password=name,role='student')
+                student.user=user
+                
                 messages.success(request,'Student Details saved Successfully')
+                return redirect('admin_dashboard')
         except Exception as e:
-             messages.success(request,str(e))
-             
-
+             messages.error(request,str(e))
              
      return render(request,'student/save_student_model.html')
 
