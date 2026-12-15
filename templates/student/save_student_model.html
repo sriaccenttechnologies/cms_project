@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% if messages  %}
+    
+    {% for message in messages  %}
+        
+    {{message}}
+    {% endfor %}
+    {% endif %}
+
+    <h2>Save Student Information</h2>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        Name: <input type="text" name="name" id="name"> <br><br>
+        dob : <input type="date" name="dob" id="dob"> <br><br>
+        gender : Male: <input type="radio" name="gender" id="male" value="male">
+                 Female: <input type="radio" name="gender" id="female" value="female">
+                 Others: <input type="radio" name="gender" id="others" value="others"><br><br>
+        Department:
+        <select name="department" id="department">
+            <option value="---select---">---select---</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="EEE">EEE</option>
+        </select><br><br>
+        Language_Known
+
+        Tamil: <input type="checkbox" name="language_known" value="tamil" id="tamil">
+        English :<input type="checkbox" name="language_known" value="english" id="english">
+        Hindi: <input type="checkbox" name="language_known" value="hindi" id="hindi"><br><br>
+
+        mobileno : <input type="text" name="mobileno" id="mobileno"><br><br>
+        Email: <input type="email" name="email" id="email"><br><br>
+        address : <textarea name="address" id="address"></textarea><br><br>
+        photo: <input type="file" name="photo" id="photo" accept="image/* "><br><br>
+
+        <input type="submit" value="save">
+
+    </form>
+</body>
+</html>
