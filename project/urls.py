@@ -31,7 +31,10 @@ urlpatterns = [
     path('admin_dashboard/',views.admin_dashboard,name='admin_dashboard'),
     path('student_dashboard/',views.student_dashboard,name='student_dashboard'),
     #----------------------------------------
-    path('save_student_model/',views.save_student_model,name='save_student_model')
+    path('save_student_model/',views.save_student_model,name='save_student_model'),
+    path('update_student_model/<int:id>',views.update_student_model,name='update_student_model'),
+    path('delete_student_model/<int:id>',views.delete_student_model,name='delete_student_model'),
+    path('list_all_student_model/',views.list_all_student_model,name='list_all_student_model'),
     #----------------------------------------
 
      

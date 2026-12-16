@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    {% if messages %}
+    {% for message in  messages %}
+    {{message}}
+    {% endfor %}
+    {% endif %}
+
+   
+
+    <h2>Update Student Information</h2>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        Name: <input type="text" name="name" id="name" value="{{data.name}}"> <br><br>
+        dob : <input type="date" name="dob" id="dob" value="{{data.dob|date:'Y-m-d'}}"> <br><br>
+        gender : Male: <input type="radio" name="gender" id="male" value="male"  {%  if data.gender == 'male'   %}checked {%  endif  %} >
+                 Female: <input type="radio" name="gender" id="female" value="female" {%  if data.gender == 'female'   %}checked {%  endif  %}>
+                 Others: <input type="radio" name="gender" id="others" value="others" {%  if data.gender == 'others'   %}checked {%  endif  %}><br><br>
+        Department:
+        <select name="department" id="department">
+            <option value="---select---">---select---</option>
+            <option value="CSE"  {%  if data.department == 'CSE'   %}selected {%  endif  %}>CSE</option>
+            <option value="ECE" {%  if data.department == 'ECE'   %}selected {%  endif  %}>ECE</option>
+            <option value="EEE" {%  if data.department == 'EEE'   %}selected {%  endif  %}>EEE</option>
+        </select><br><br>
+        Language_Known
+
+        Tamil: <input type="checkbox" name="language_known" value="tamil" id="tamil" {%  if 'tamil' in data.language_known   %}checked {%  endif  %}>
+        English :<input type="checkbox" name="language_known" value="english" id="english" {%  if 'english' in data.language_known   %}checked {%  endif  %}>
+        Hindi: <input type="checkbox" name="language_known" value="hindi" id="hindi" {%  if 'hindi' in data.language_known   %}checked {%  endif  %}><br><br>
+
+        mobileno : <input type="text" name="mobileno" id="mobileno" value={{data.mobileno}}><br><br>
+        Email: <input type="email" name="email" id="email" value={{data.email}}><br><br>
+        address : <textarea name="address" id="address">{{data.address}}</textarea><br><br>
+        photo: <input type="file" name="photo" id="photo" accept="image/* " onchange="preview_photo()"><br><br>
+
+        {% if data.photo  %}
+        <img src="{{data.photo.url}}" alt="" id="preview" srcset="" width="150" height="150">
+        {% endif %}
+        
+        
+
+        <input type="submit" value="update">
+    </form>
+
+    <script>
+        function preview_photo()
+        {
+            const file=document.getElementById('photo').files[0];
+            const preview=document.getElementById('preview');
+            if(file)
+            {
+                preview.src=URL.createObjectURL(file);
+            }
+        }
+    </script>
+</body>
+</html>

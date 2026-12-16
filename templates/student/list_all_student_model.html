@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body >
+     {% if messages %}
+    {% for message in  messages %}
+    {{message}}
+    {% endfor %}
+    {% endif %}
+    <table width="100%" border="1">
+        <tr>
+            <td>ID</td>
+            <td>Regno</td>
+            <td>Name</td>
+            <td>Dob</td>
+            <td>Gender</td>
+            <td>Department</td>
+            <td>Language_known</td>
+            <td>Mobileno</td>
+            <td>Email</td>
+            <td>Address</td>
+            <td>Photo</td>
+            <td>View</td>
+            <td>Update</td>
+            <td>Delete</td>
+        </tr>
+
+        
+        {% for sdata in data  %}
+             <tr>
+            <td>{{sdata.id}}</td>
+            <td>{{sdata.regno}}</td>
+            <td>{{sdata.name}}</td>
+            <td>{{sdata.dob|date:'d-m-Y'}}</td>
+            <td>{{sdata.gender}}</td>
+            <td>{{sdata.department}}</td>
+            <td>{{sdata.Language_known}}</td>
+            <td>{{sdata.mobileno}}</td>
+            <td>{{sdata.email}}</td>
+            <td>{{sdata.address}}</td>
+            <td>
+                {% if sdata.photo %}
+                
+                <img src="{{sdata.photo.url}}" alt="" srcset="" width="100" height="100">
+                {% endif %}
+            </td>
+            
+            <td>View</td>
+            <td> <a href="/update_student_model/{{sdata.id}}">Update</a> </td>
+            <td> <a href="/delete_student_model/{{sdata.id}}">Delete</a> </td>
+        </tr>
+        {% endfor %}
+            
+    </table>
+</body>
+</html>

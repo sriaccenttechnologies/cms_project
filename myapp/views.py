@@ -47,7 +47,6 @@ def user_login(request):
             
     return render(request,'custom_user/user_login.html')
 #----------------------------------
-
 def user_logout(request):
     logout(request)
     return redirect('user_login')
@@ -103,6 +102,40 @@ def save_student_model(request):
              messages.error(request,str(e))
              
      return render(request,'student/save_student_model.html')
+#--------------------------------------------------------------------
+def  list_all_student_model(request):
+     data=student_model.objects.all()
+     return render(request,'student/list_all_student_model.html',{'data':data})
+#-------------------------------------------------------------------
+def update_student_model(request,id):
+     data=student_model.objects.get(id=id)
+     if request.method=="POST":
+        data.name=request.POST.get('name')
+        data.dob=request.POST.get('dob')
+        data.gender=request.POST.get('gender')
+        data.department=request.POST.get('department')
+        data.language_known=request.POST.getlist('language_known')
+        data.mobileno=request.POST.get('mobileno')
+        data.email=request.POST.get('email')
+        data.address=request.POST.get('address')
+        data.photo=request.FILES.get('photo')
+        data.save()
+        messages.success(request,'Student Details are Updated Successfully')
+        return redirect('list_all_student_model')
+     return render(request,'student/update_student_model.html',{'data':data})
+#-------------------------------------------------------------------
+def delete_student_model(request,id):
+     data=student_model.objects.get(id=id)
+     with transaction.atomic():
+          if data.user:
+               data.user.delete()
+     data.delete()
+     messages.success(request,'Student Details are Deleted Successfully')
+     return redirect('list_all_student_model')
+
+     
+
+
 
 
 
