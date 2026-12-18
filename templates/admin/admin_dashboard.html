@@ -1,14 +1,1350 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    admin_dashboard
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <a href="/user_logout">Logout</a>
-    <a href="/save_student_model">Add New Student</a>
+<title>ABC College - Admin Dashboard</title>
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0756a5;
+    --secondary: #0d6efd;
+    --dark: #092747;
+    --sidebar: #092747;
+    --light: #f1f6fc;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.top-header {
+    height: 70px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.sidebar-toggle {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: #eaf2fc;
+    color: var(--primary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.role-badge {
+    background: #e7f1ff;
+    color: var(--primary);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #d5e7ff;
+}
+
+.profile-info h6 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.profile-info small {
+    color: #8290a1;
+    font-size: 11px;
+}
+
+.logout-btn {
+    border: none;
+    background: #fff0f0;
+    color: #dc3545;
+    padding: 9px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logout-btn:hover {
+    background: #dc3545;
+    color: white;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    background: var(--sidebar);
+    padding: 20px 12px;
+    transition: 0.3s;
+    overflow: hidden;
+    z-index: 900;
+}
+
+.sidebar-title {
+    color: #8faac7;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 10px 15px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 7px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #c8d8eb;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sidebar-menu a i:first-child {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: #0d6efd;
+    color: white;
+}
+
+.sidebar-menu .arrow {
+    margin-left: auto;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a[aria-expanded="true"] .arrow {
+    transform: rotate(180deg);
+}
+
+/* SUBMENU */
+
+.submenu {
+    list-style: none;
+    padding-left: 40px;
+    margin-top: 5px;
+}
+
+.submenu li a {
+    padding: 10px;
+    font-size: 12px;
+    color: #a9bfd9;
+}
+
+.submenu li a i {
+    font-size: 10px;
+    margin-right: 8px;
+}
+
+.submenu li a:hover {
+    color: white;
+    background: #17436e;
+}
+
+/* COLLAPSED SIDEBAR */
+
+.sidebar.collapsed {
+    width: 75px;
+}
+
+.sidebar.collapsed .sidebar-title,
+.sidebar.collapsed .menu-text,
+.sidebar.collapsed .arrow,
+.sidebar.collapsed .submenu {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-menu a {
+    justify-content: center;
+    padding: 15px 5px;
+}
+
+.sidebar.collapsed .sidebar-menu a i:first-child {
+    font-size: 19px;
+}
+
+.sidebar.collapsed .sidebar-menu a {
+    gap: 0;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 250px;
+    margin-top: 70px;
+    min-height: calc(100vh - 130px);
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.main-content.expanded {
+    margin-left: 75px;
+}
+
+.page-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.page-heading h4 {
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.page-heading p {
+    font-size: 12px;
+    color: #8493a5;
+    margin: 0;
+}
+
+/* DASHBOARD CARDS */
+
+.dashboard-card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: 0.3s;
+    height: 100%;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.09);
+}
+
+.card-details h6 {
+    color: #8795a6;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.card-details h3 {
+    color: var(--dark);
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.card-details small {
+    color: #20a46b;
+    font-size: 10px;
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+}
+
+.blue {
+    background: #e7f1ff;
+    color: #0756a5;
+}
+
+.green {
+    background: #e5f8ef;
+    color: #16a36a;
+}
+
+.orange {
+    background: #fff2e2;
+    color: #ed941c;
+}
+
+.purple {
+    background: #f0eaff;
+    color: #7952cf;
+}
+
+.red {
+    background: #ffe9eb;
+    color: #dc3545;
+}
+
+.cyan {
+    background: #e4f8fc;
+    color: #0797b5;
+}
+
+/* CONTENT BOX */
+
+.content-box {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 30px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.content-box h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 20px;
+}
+
+.table {
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.table thead th {
+    background: #f1f6fc;
+    color: #53677e;
+    font-weight: 600;
+    padding: 13px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    padding: 13px;
+    color: #52657b;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.status.active {
+    background: #e5f8ef;
+    color: #16a36a;
+}
+
+.status.pending {
+    background: #fff2e2;
+    color: #ed941c;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-left: 250px;
+    background: white;
+    padding: 18px 25px;
+    text-align: center;
+    border-top: 1px solid #e7edf5;
+    transition: 0.3s;
+}
+
+.footer.expanded {
+    margin-left: 75px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 11px;
+    color: #8290a1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .sidebar {
+        width: 75px;
+    }
+
+    .sidebar .sidebar-title,
+    .sidebar .menu-text,
+    .sidebar .arrow,
+    .sidebar .submenu {
+        display: none !important;
+    }
+
+    .sidebar .sidebar-menu a {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .sidebar .sidebar-menu a i:first-child {
+        font-size: 19px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        padding: 20px 12px;
+    }
+
+    .footer {
+        margin-left: 75px;
+    }
+
+    .profile-info,
+    .role-badge {
+        display: none;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .page-heading h4 {
+        font-size: 18px;
+    }
+
+}
+
+@media(max-width: 400px) {
+
+    .logo {
+        font-size: 13px;
+    }
+
+    .top-header {
+        padding: 0 10px;
+    }
+
+    .logout-btn {
+        padding: 8px;
+    }
+
+    .logout-btn span {
+        display: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1: HEADER -->
+
+<header class="top-header">
+
+    <div class="header-left">
+
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fa-solid fa-angles-left" id="toggleIcon"></i>
+        </button>
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            ABC COLLEGE
+        </div>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <span class="role-badge">
+            <i class="fa-solid fa-user-shield me-1"></i>
+            ADMIN
+        </span>
+
+
+        <!-- PROFILE -->
+
+        <div class="profile">
+
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=0756a5&color=fff"
+                 alt="Admin Profile">
+
+            <div class="profile-info">
+
+                <h6>Admin User</h6>
+
+                <small>Administrator</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+
+        <a href="/user_logout" class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket me-1"></i>
+
+            <span>Logout</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- SECTION 2: SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-title">
+        MAIN MENU
+    </div>
+
+
+    <ul class="sidebar-menu">
+
+        <!-- DASHBOARD -->
+
+        <li>
+
+            <a href="/admin-dashboard/" class="active" title="Dashboard">
+
+                <i class="fa-solid fa-gauge-high"></i>
+
+                <span class="menu-text">Dashboard</span>
+
+            </a>
+
+        </li>
+
+
+        <!-- STUDENT -->
+
+        <li>
+
+            <a data-bs-toggle="collapse"
+               href="#studentMenu"
+               role="button"
+               aria-expanded="false"
+               aria-controls="studentMenu"
+               title="Student">
+
+                <i class="fa-solid fa-user-graduate"></i>
+
+                <span class="menu-text">Student</span>
+
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+
+            <div class="collapse" id="studentMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="/save_student_model">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Student
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/list_all_student_model">
+                            <i class="fa-solid fa-list"></i>
+                            Student List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- STAFF -->
+
+        <li>
+
+            <a data-bs-toggle="collapse"
+               href="#staffMenu"
+               role="button"
+               aria-expanded="false"
+               aria-controls="staffMenu"
+               title="Staff">
+
+                <i class="fa-solid fa-users"></i>
+
+                <span class="menu-text">Staff</span>
+
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+
+            <div class="collapse" id="staffMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="/save-staff/">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Staff
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/staff-list/">
+                            <i class="fa-solid fa-list"></i>
+                            Staff List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- ACCOUNTANT -->
+
+        <li>
+
+            <a data-bs-toggle="collapse"
+               href="#accountantMenu"
+               role="button"
+               aria-expanded="false"
+               aria-controls="accountantMenu"
+               title="Accountant">
+
+                <i class="fa-solid fa-calculator"></i>
+
+                <span class="menu-text">Accountant</span>
+
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+
+            <div class="collapse" id="accountantMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="/save-accountant/">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Accountant
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/accountant-list/">
+                            <i class="fa-solid fa-list"></i>
+                            Accountant List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- ADMIN -->
+
+        <li>
+
+            <a data-bs-toggle="collapse"
+               href="#adminMenu"
+               role="button"
+               aria-expanded="false"
+               aria-controls="adminMenu"
+               title="Admin">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <span class="menu-text">Admin</span>
+
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+
+            <div class="collapse" id="adminMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="/save-admin/">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Admin
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/admin-list/">
+                            <i class="fa-solid fa-list"></i>
+                            Admin List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- APP RESET -->
+
+        <li>
+
+            <a data-bs-toggle="collapse"
+               href="#resetMenu"
+               role="button"
+               aria-expanded="false"
+               aria-controls="resetMenu"
+               title="App Reset">
+
+                <i class="fa-solid fa-rotate"></i>
+
+                <span class="menu-text">App Reset</span>
+
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+
+            <div class="collapse" id="resetMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="/reset-password/">
+                            <i class="fa-solid fa-key"></i>
+                            Reset Password
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="/reset-settings/">
+                            <i class="fa-solid fa-gear"></i>
+                            Reset Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+    </ul>
+
+</aside>
+
+
+<!-- SECTION 3: MAIN CONTENT -->
+
+<main class="main-content" id="mainContent">
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <h4>Admin Dashboard</h4>
+
+            <p>Welcome back! Here's your college overview.</p>
+
+        </div>
+
+        <div>
+
+            <span class="badge text-bg-primary p-2">
+                <i class="fa-regular fa-calendar me-1"></i>
+                Academic Year 2026-27
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="row g-4">
+
+
+        <!-- STUDENT CARD -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-details">
+
+                    <h6>Total Students</h6>
+
+                    <h3>1,250</h3>
+
+                    <small>
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Registered Students
+                    </small>
+
+                </div>
+
+                <div class="card-icon blue">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- STAFF CARD -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-details">
+
+                    <h6>Total Staff</h6>
+
+                    <h3>85</h3>
+
+                    <small>
+                        <i class="fa-solid fa-arrow-up"></i>
+                        Teaching Staff
+                    </small>
+
+                </div>
+
+                <div class="card-icon green">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNTANT CARD -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-details">
+
+                    <h6>Total Accountants</h6>
+
+                    <h3>8</h3>
+
+                    <small>Account Department</small>
+
+                </div>
+
+                <div class="card-icon orange">
+
+                    <i class="fa-solid fa-calculator"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ADMIN CARD -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-details">
+
+                    <h6>Total Admins</h6>
+
+                    <h3>3</h3>
+
+                    <small>Administration</small>
+
+                </div>
+
+                <div class="card-icon purple">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEES CARD -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-details">
+
+                    <h6>Total Fees Collected</h6>
+
+                    <h3>₹25.5L</h3>
+
+                    <small>Academic Year Collection</small>
+
+                </div>
+
+                <div class="card-icon cyan">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING FEES -->
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="dashboard-card">
+
+                <div class="card-details">
+
+                    <h6>Pending Fees</h6>
+
+                    <h3>₹3.2L</h3>
+
+                    <small style="color:#dc3545">
+                        Fee Payment Pending
+                    </small>
+
+                </div>
+
+                <div class="card-icon red">
+
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT STUDENT TABLE -->
+
+    <div class="content-box">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+            <h5 class="mb-0">
+                <i class="fa-solid fa-user-graduate text-primary me-2"></i>
+                Recent Student Registrations
+            </h5>
+
+            <a href="/student-list/" class="btn btn-sm btn-primary">
+                View All
+            </a>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Reg No</th>
+
+                        <th>Student Name</th>
+
+                        <th>Department</th>
+
+                        <th>Mobile</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>1001</td>
+
+                        <td>Arun Kumar</td>
+
+                        <td>CSE</td>
+
+                        <td>9876543210</td>
+
+                        <td>
+                            <span class="status active">Active</span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>1002</td>
+
+                        <td>Priya</td>
+
+                        <td>ECE</td>
+
+                        <td>9876543211</td>
+
+                        <td>
+                            <span class="status active">Active</span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>1003</td>
+
+                        <td>Rahul</td>
+
+                        <td>IT</td>
+
+                        <td>9876543212</td>
+
+                        <td>
+                            <span class="status pending">Pending</span>
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>1004</td>
+
+                        <td>Divya</td>
+
+                        <td>CSE</td>
+
+                        <td>9876543213</td>
+
+                        <td>
+                            <span class="status active">Active</span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK INFORMATION -->
+
+    <div class="content-box">
+
+        <h5>
+            <i class="fa-solid fa-bolt text-primary me-2"></i>
+            Quick Information
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="p-3 rounded" style="background:#e7f1ff">
+
+                    <h6 class="text-primary">
+                        <i class="fa-solid fa-book me-2"></i>
+                        Examination
+                    </h6>
+
+                    <p class="small text-secondary mb-0">
+                        Manage semester examinations and student marks.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="p-3 rounded" style="background:#e5f8ef">
+
+                    <h6 class="text-success">
+                        <i class="fa-solid fa-wallet me-2"></i>
+                        Fees Management
+                    </h6>
+
+                    <p class="small text-secondary mb-0">
+                        Monitor fee payments and pending balances.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="p-3 rounded" style="background:#fff2e2">
+
+                    <h6 class="text-warning">
+                        <i class="fa-solid fa-chart-line me-2"></i>
+                        Reports
+                    </h6>
+
+                    <p class="small text-secondary mb-0">
+                        View student, staff and financial reports.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</main>
+
+
+<!-- SECTION 4: FOOTER -->
+
+<footer class="footer" id="footer">
+
+    <p>
+        © 2026 ABC College. All Rights Reserved.
+        | College Management System
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// SIDEBAR COLLAPSE / EXPAND
+
+const sidebarToggle = document.getElementById('sidebarToggle');
+
+const sidebar = document.getElementById('sidebar');
+
+const mainContent = document.getElementById('mainContent');
+
+const footer = document.querySelector('.footer');
+
+const toggleIcon = document.getElementById('toggleIcon');
+
+
+sidebarToggle.addEventListener('click', function() {
+
+    sidebar.classList.toggle('collapsed');
+
+    mainContent.classList.toggle('expanded');
+
+    footer.classList.toggle('expanded');
+
+    if (sidebar.classList.contains('collapsed')) {
+
+        toggleIcon.classList.remove('fa-angles-left');
+
+        toggleIcon.classList.add('fa-angles-right');
+
+    }
+
+    else {
+
+        toggleIcon.classList.remove('fa-angles-right');
+
+        toggleIcon.classList.add('fa-angles-left');
+
+    }
+
+});
+
+
+// CLOSE OTHER SUBMENUS WHEN ONE IS OPEN
+
+document.querySelectorAll('.sidebar-menu .collapse').forEach(function(menu) {
+
+    menu.addEventListener('show.bs.collapse', function() {
+
+        document.querySelectorAll('.sidebar-menu .collapse').forEach(function(otherMenu) {
+
+            if (otherMenu !== menu) {
+
+                bootstrap.Collapse.getOrCreateInstance(otherMenu, {
+                    toggle: false
+                }).hide();
+
+            }
+
+        });
+
+    });
+
+});
+
+
+// RESET SUBMENUS WHEN SIDEBAR COLLAPSES
+
+sidebarToggle.addEventListener('click', function() {
+
+    if (sidebar.classList.contains('collapsed')) {
+
+        document.querySelectorAll('.sidebar-menu .collapse').forEach(function(menu) {
+
+            bootstrap.Collapse.getOrCreateInstance(menu, {
+                toggle: false
+            }).hide();
+
+        });
+
+    }
+
+});
+
+</script>
+
 </body>
 </html>
+
+
+
+
+ 

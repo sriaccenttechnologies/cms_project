@@ -1,32 +1,958 @@
-{% load static %}
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="{%  static 'bootstrap5/css/bootstrap.min.css'  %}">
 
-    <link rel="stylesheet" href="{%  static 'css/style.css'  %}">
-    <script src="{%  static  'js/script.js'  %}"></script>
+    <title>ABC College | College Management System</title>
 
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8fbff;
+        }
+
+        :root {
+            --primary: #0756a5;
+            --secondary: #0d6efd;
+            --dark: #092747;
+            --light: #f1f7ff;
+        }
+
+        /* HEADER */
+
+        .top-header {
+            background: var(--dark);
+            color: white;
+            padding: 10px 0;
+            font-size: 13px;
+        }
+
+        .top-header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+
+        .top-header i {
+            color: #62b4ff;
+            margin-right: 7px;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary) !important;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+
+        .navbar-nav .nav-link {
+            color: #263c55;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 0 8px;
+            transition: 0.3s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .login-btn {
+            background: var(--primary);
+            color: white !important;
+            padding: 9px 22px !important;
+            border-radius: 5px;
+        }
+
+        .login-btn:hover {
+            background: #063d78;
+        }
+
+        /* BANNER */
+
+        .hero-section {
+            min-height: 550px;
+            background:
+                linear-gradient(90deg, rgba(3,35,75,0.88), rgba(3,35,75,0.25)),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1800&q=85');
+
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            padding: 60px 0;
+        }
+
+        .hero-content h5 {
+            color: #80c7ff;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 16px;
+            line-height: 1.9;
+            color: #e1edfa;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            background: #0d6efd;
+            color: white;
+            padding: 13px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        /* SECTION COMMON */
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            color: var(--dark);
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .title-line {
+            width: 65px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto;
+            border-radius: 10px;
+        }
+
+        /* ABOUT SECTION */
+
+        .about-section {
+            padding: 80px 0;
+        }
+
+        .about-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .about-content h3 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            color: #68778a;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .about-list li {
+            margin: 12px 0;
+            color: #344b64;
+            font-size: 14px;
+        }
+
+        .about-list i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        /* COLLEGE CARDS */
+
+        .college-section {
+            padding: 80px 0;
+            background: var(--light);
+        }
+
+        .college-card {
+            background: white;
+            border-radius: 10px;
+            padding: 35px 25px;
+            text-align: center;
+            height: 100%;
+            border: 1px solid #e6edf5;
+            transition: 0.4s;
+        }
+
+        .college-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.10);
+        }
+
+        .card-icon {
+            width: 75px;
+            height: 75px;
+            background: #e7f1ff;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 22px;
+            transition: 0.3s;
+        }
+
+        .college-card:hover .card-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        .college-card h5 {
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .college-card p {
+            color: #77869a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        /* DEPARTMENT SECTION */
+
+        .department-section {
+            padding: 80px 0;
+        }
+
+        .department-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 250px;
+        }
+
+        .department-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .department-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .department-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            color: white;
+            background: linear-gradient(transparent, rgba(0,30,65,0.95));
+        }
+
+        .department-overlay h5 {
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #092747;
+            color: white;
+            padding: 65px 0 20px;
+        }
+
+        .footer h5 {
+            font-weight: 700;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer h5::after {
+            content: '';
+            display: block;
+            width: 45px;
+            height: 3px;
+            background: #0d6efd;
+            margin-top: 10px;
+        }
+
+        .footer p {
+            color: #b8c9dc;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 13px;
+        }
+
+        .footer-links a {
+            color: #b8c9dc;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .footer-contact i {
+            color: #60aaff;
+            margin-right: 10px;
+            width: 18px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            background: #17436e;
+            color: white;
+            border-radius: 50%;
+            margin-right: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover {
+            background: #0d6efd;
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            border-top: 1px solid #29435e;
+            margin-top: 40px;
+            padding-top: 20px;
+            text-align: center;
+            color: #a9bbcf;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            .hero-section {
+                min-height: 480px;
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .section-title h2 {
+                font-size: 26px;
+            }
+
+            .about-content {
+                margin-top: 30px;
+            }
+
+            .top-header {
+                text-align: center;
+            }
+
+            .top-header a {
+                display: inline-block;
+                margin: 3px 8px;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-    project2
 
-    
-    <img src="{%  static 'images/user4.jpg'  %}" width="100" heigt="100" alt="" srcset="">
+<!-- SECTION 1: HEADER -->
 
-    <a href="/Aboutus">Aboutus</a>
-    <a href="/Contactus">Contactus</a>
+<div class="top-header">
+    <div class="container">
+        <div class="row align-items-center">
 
-    {{student}}
-    <br>
-    regno={{student.regno}}
-    <br>
-    name={{student.name}}
-    <br>
-    age={{student.age}}
-    <script src="{%  static 'bootstrap5/js/bootstrap.bundle.min.js'   %}"></script>
+            <div class="col-md-8">
+                <a href="tel:+919876543210">
+                    <i class="fa-solid fa-phone"></i> +91 98765 43210
+                </a>
+
+                <a href="mailto:info@abccollege.edu">
+                    <i class="fa-solid fa-envelope"></i> info@abccollege.edu
+                </a>
+            </div>
+
+            <div class="col-md-4 text-md-end">
+                <span>
+                    <i class="fa-solid fa-clock"></i>
+                    Mon - Sat: 9:00 AM - 5:00 PM
+                </span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- SECTION 2: NAVBAR -->
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand" href="#">
+            <i class="fa-solid fa-graduation-cap"></i>
+            ABC COLLEGE
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#collegeNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="collegeNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#home">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#departments">Department</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link login-btn ms-lg-2 mt-2 mt-lg-0"
+                       href="/user_login/">
+                        <i class="fa-solid fa-user"></i> Login
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+    </div>
+</nav>
+
+
+<!-- SECTION 3: BANNER -->
+
+<section class="hero-section" id="home">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h5>Welcome to ABC College</h5>
+
+            <h1>
+                Build Your Future With Quality Education
+            </h1>
+
+            <p>
+                Empowering students with knowledge, skills and innovation.
+                Join our institution and take the first step towards
+                a successful career.
+            </p>
+
+            <a href="#about" class="hero-btn">
+                Explore More <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 4: ABOUT COLLEGE -->
+
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <div class="section-title">
+            <h2>About Our College</h2>
+            <div class="title-line"></div>
+            <p>Discover our vision, mission and commitment to education.</p>
+        </div>
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6 mb-4 mb-md-0">
+
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80"
+                     class="about-img"
+                     alt="College students">
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="about-content">
+
+                    <h3>Welcome to ABC College</h3>
+
+                    <p>
+                        ABC College is committed to providing quality
+                        education and creating opportunities for students
+                        to achieve academic excellence and professional success.
+                    </p>
+
+                    <p>
+                        Our institution provides modern infrastructure,
+                        experienced faculty, practical learning and
+                        career-oriented training.
+                    </p>
+
+                    <ul class="about-list">
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Experienced and qualified faculty
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Modern computer laboratories
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Placement and career guidance
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Student-friendly learning environment
+                        </li>
+
+                    </ul>
+
+                    <a href="#contact" class="hero-btn">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COLLEGE FACILITIES CARDS -->
+
+<section class="college-section">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Why Choose Our College?</h2>
+
+            <div class="title-line"></div>
+
+            <p>We provide the best facilities for student development.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- CARD 1 -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="college-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <h5>Quality Education</h5>
+
+                    <p>
+                        High-quality academic programs with
+                        practical and industry-oriented learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="college-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-computer"></i>
+                    </div>
+
+                    <h5>Modern Laboratory</h5>
+
+                    <p>
+                        Advanced computer laboratories with
+                        modern technology and equipment.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="college-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+
+                    <h5>Expert Faculty</h5>
+
+                    <p>
+                        Learn from experienced and qualified
+                        professors and professional trainers.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <div class="college-card">
+
+                    <div class="card-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <h5>Placement Support</h5>
+
+                    <p>
+                        Career guidance, placement training
+                        and opportunities for students.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEPARTMENT SECTION -->
+
+<section class="department-section" id="departments">
+
+    <div class="container">
+
+        <div class="section-title">
+
+            <h2>Our Departments</h2>
+
+            <div class="title-line"></div>
+
+            <p>Explore our academic departments and programs.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="department-card">
+
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80"
+                         alt="Computer Science">
+
+                    <div class="department-overlay">
+                        <h5>Computer Science</h5>
+                        <p class="mb-0">Technology & Programming</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="department-card">
+
+                    <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=700&q=80"
+                         alt="Electronics">
+
+                    <div class="department-overlay">
+                        <h5>Electronics</h5>
+                        <p class="mb-0">Electronics & Communication</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="department-card">
+
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=700&q=80"
+                         alt="Information Technology">
+
+                    <div class="department-overlay">
+                        <h5>Information Technology</h5>
+                        <p class="mb-0">Software & Web Development</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SECTION 5: FOOTER -->
+
+<footer class="footer" id="contact">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- COLLEGE INFO -->
+
+            <div class="col-lg-4 col-md-6">
+
+                <h5>
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    ABC COLLEGE
+                </h5>
+
+                <p>
+                    ABC College provides quality education,
+                    professional development and career-oriented
+                    learning to build a successful future for students.
+                </p>
+
+                <div class="social-icons">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Twitter">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                    <a href="#" aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="col-lg-2 col-md-6">
+
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="#home">Home</a></li>
+
+                    <li><a href="#about">About Us</a></li>
+
+                    <li><a href="#departments">Departments</a></li>
+
+                    <li><a href="#contact">Contact Us</a></li>
+
+                    <li><a href="/login/">Login</a></li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- CONTACT DETAILS -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5>Contact Details</h5>
+
+                <div class="footer-contact">
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        123 College Road, Chennai,
+                        Tamil Nadu, India.
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        +91 98765 43210
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        info@abccollege.edu
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WORKING HOURS -->
+
+            <div class="col-lg-3 col-md-6">
+
+                <h5>Working Hours</h5>
+
+                <p>
+                    <i class="fa-regular fa-clock me-2"></i>
+                    Monday - Friday
+                    <br>
+                    9:00 AM - 5:00 PM
+                </p>
+
+                <p>
+                    <i class="fa-regular fa-clock me-2"></i>
+                    Saturday
+                    <br>
+                    9:00 AM - 1:00 PM
+                </p>
+
+                <p>
+                    Sunday - Holiday
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- COPYRIGHT -->
+
+        <div class="copyright">
+
+            <p class="mb-0">
+                © 2026 ABC College. All Rights Reserved.
+                | Designed for College Management System
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- Bootstrap 5.3 JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

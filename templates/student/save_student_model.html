@@ -1,63 +1,1239 @@
+
 {% load static %}
 <!DOCTYPE html>
-
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ABC College - Save Student</title>
+
+<!-- Bootstrap 5.3 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #0756a5;
+    --secondary: #0d6efd;
+    --dark: #092747;
+    --light: #f1f6fc;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--light);
+    overflow-x: hidden;
+}
+
+/* HEADER */
+
+.top-header {
+    height: 70px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.sidebar-toggle {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: #eaf2fc;
+    color: var(--primary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.role-badge {
+    background: #e7f1ff;
+    color: var(--primary);
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.profile-info h6 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-info small {
+    color: #8290a1;
+    font-size: 11px;
+}
+
+.logout-btn {
+    background: #fff0f0;
+    color: #dc3545;
+    padding: 9px 14px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    height: calc(100vh - 70px);
+    position: fixed;
+    top: 70px;
+    left: 0;
+    background: var(--dark);
+    padding: 20px 12px;
+    transition: 0.3s;
+    overflow: hidden;
+    z-index: 900;
+}
+
+.sidebar-title {
+    color: #8faac7;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    padding: 10px 15px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar-menu li {
+    margin-bottom: 7px;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #c8d8eb;
+    text-decoration: none;
+    padding: 13px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: var(--secondary);
+    color: white;
+}
+
+.sidebar-menu a i:first-child {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+}
+
+.arrow {
+    margin-left: auto;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.sidebar-menu a[aria-expanded="true"] .arrow {
+    transform: rotate(180deg);
+}
+
+.submenu {
+    list-style: none;
+    padding-left: 40px;
+    margin-top: 5px;
+}
+
+.submenu li a {
+    padding: 10px;
+    font-size: 12px;
+    color: #a9bfd9;
+}
+
+.submenu li a:hover {
+    background: #17436e;
+    color: white;
+}
+
+/* COLLAPSED SIDEBAR */
+
+.sidebar.collapsed {
+    width: 75px;
+}
+
+.sidebar.collapsed .sidebar-title,
+.sidebar.collapsed .menu-text,
+.sidebar.collapsed .arrow,
+.sidebar.collapsed .submenu {
+    display: none !important;
+}
+
+.sidebar.collapsed .sidebar-menu a {
+    justify-content: center;
+    padding: 15px 5px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    margin-left: 250px;
+    margin-top: 70px;
+    min-height: calc(100vh - 130px);
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.main-content.expanded {
+    margin-left: 75px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h4 {
+    color: var(--dark);
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.page-heading p {
+    color: #8493a5;
+    font-size: 12px;
+}
+
+/* FORM CARD */
+
+.form-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.form-card-header {
+    border-bottom: 1px solid #e7edf5;
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+}
+
+.form-card-header h5 {
+    color: var(--dark);
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.form-card-header p {
+    color: #8996a6;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #344b64;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    padding: 11px 13px;
+    border: 1px solid #dce7f5;
+    font-size: 13px;
+    border-radius: 5px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(13,110,253,0.10);
+}
+
+.input-group-text {
+    background: #eef5ff;
+    color: var(--primary);
+    border-color: #dce7f5;
+}
+
+/* RADIO AND CHECKBOX */
+
+.form-check-label {
+    font-size: 13px;
+    color: #53677e;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+/* PHOTO */
+
+.photo-preview-box {
+    border: 2px dashed #cbdcf0;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    background: #f8fbff;
+}
+
+.photo-preview-box img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid white;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+}
+
+.photo-preview-box p {
+    font-size: 12px;
+    color: #8290a1;
+    margin-top: 12px;
+}
+
+/* BUTTONS */
+
+.btn-save {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 28px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-save:hover {
+    background: #063d78;
+    color: white;
+}
+
+.btn-cancel {
+    background: #eaf0f7;
+    color: #53677e;
+    padding: 11px 25px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-cancel:hover {
+    background: #dce7f5;
+    color: var(--dark);
+}
+
+/* MESSAGES */
+
+.alert {
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-left: 250px;
+    background: white;
+    padding: 18px 25px;
+    text-align: center;
+    border-top: 1px solid #e7edf5;
+    transition: 0.3s;
+}
+
+.footer.expanded {
+    margin-left: 75px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 11px;
+    color: #8290a1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .sidebar {
+        width: 75px;
+    }
+
+    .sidebar .sidebar-title,
+    .sidebar .menu-text,
+    .sidebar .arrow,
+    .sidebar .submenu {
+        display: none !important;
+    }
+
+    .sidebar .sidebar-menu a {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .main-content {
+        margin-left: 75px;
+        padding: 20px 12px;
+    }
+
+    .footer {
+        margin-left: 75px;
+    }
+
+    .profile-info,
+    .role-badge {
+        display: none;
+    }
+
+    .form-card {
+        padding: 20px 15px;
+    }
+
+}
+
+</style>
+
 </head>
+
 <body>
-    
+
+
+<!-- SECTION 1: HEADER -->
+
+<header class="top-header">
+
+    <div class="header-left">
+
+        <button class="sidebar-toggle" id="sidebarToggle">
+            <i class="fa-solid fa-angles-left" id="toggleIcon"></i>
+        </button>
+
+        <div class="logo">
+            <i class="fa-solid fa-graduation-cap"></i>
+            ABC COLLEGE
+        </div>
+
+    </div>
+
+
+    <div class="header-right">
+
+        <span class="role-badge">
+            <i class="fa-solid fa-user-shield me-1"></i>
+            ADMIN
+        </span>
+
+        <div class="profile">
+
+            <img src="https://ui-avatars.com/api/?name=Admin+User&background=0756a5&color=fff" alt="Profile">
+
+            <div class="profile-info">
+                <h6>{{ request.user.username }}</h6>
+                <small>Administrator</small>
+            </div>
+
+        </div>
+
+        <a href="{% url 'user_logout' %}" class="logout-btn">
+
+            <i class="fa-solid fa-right-from-bracket me-1"></i>
+            Logout
+
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- SECTION 2: SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-title">
+        MAIN MENU
+    </div>
+
+    <ul class="sidebar-menu">
+
+        <li>
+            <a href="{% url 'admin_dashboard' %}">
+                <i class="fa-solid fa-gauge-high"></i>
+                <span class="menu-text">Dashboard</span>
+            </a>
+        </li>
+
+
+        <!-- STUDENT -->
+
+        <li>
+
+            <a data-bs-toggle="collapse" href="#studentMenu"
+               aria-expanded="true">
+
+                <i class="fa-solid fa-user-graduate"></i>
+                <span class="menu-text">Student</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+            <div class="collapse show" id="studentMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="#" class="active">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Student
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-list"></i>
+                            Student List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- STAFF -->
+
+        <li>
+
+            <a data-bs-toggle="collapse" href="#staffMenu" aria-expanded="false">
+
+                <i class="fa-solid fa-users"></i>
+                <span class="menu-text">Staff</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+            <div class="collapse" id="staffMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Staff
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-list"></i>
+                            Staff List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- ACCOUNTANT -->
+
+        <li>
+
+            <a data-bs-toggle="collapse" href="#accountantMenu" aria-expanded="false">
+
+                <i class="fa-solid fa-calculator"></i>
+                <span class="menu-text">Accountant</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+            <div class="collapse" id="accountantMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Accountant
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-list"></i>
+                            Accountant List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- ADMIN -->
+
+        <li>
+
+            <a data-bs-toggle="collapse" href="#adminMenu" aria-expanded="false">
+
+                <i class="fa-solid fa-user-shield"></i>
+                <span class="menu-text">Admin</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+            <div class="collapse" id="adminMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Admin
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-list"></i>
+                            Admin List
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+
+        <!-- APP RESET -->
+
+        <li>
+
+            <a data-bs-toggle="collapse" href="#resetMenu" aria-expanded="false">
+
+                <i class="fa-solid fa-rotate"></i>
+                <span class="menu-text">App Reset</span>
+                <i class="fa-solid fa-chevron-down arrow"></i>
+
+            </a>
+
+            <div class="collapse" id="resetMenu">
+
+                <ul class="submenu">
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-key"></i>
+                            Reset Password
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="#">
+                            <i class="fa-solid fa-gear"></i>
+                            Reset Settings
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </li>
+
+    </ul>
+
+</aside>
+
+
+<!-- SECTION 3: MAIN CONTENT -->
+
+<main class="main-content" id="mainContent">
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <h4>
+            <i class="fa-solid fa-user-plus text-primary me-2"></i>
+            Student Registration
+        </h4>
+
+        <p>
+            Dashboard / Student / Add Student
+        </p>
+
+    </div>
+
+
+    <!-- DJANGO MESSAGES -->
+
     {% if messages %}
-    {% for message in  messages %}
-    {{message}}
-    {% endfor %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+
+                {{ message }}
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+
+            </div>
+
+        {% endfor %}
+
     {% endif %}
 
-   
 
-    <h2>Save Student Information</h2>
-    <form action="" method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        Name: <input type="text" name="name" id="name"> <br><br>
-        dob : <input type="date" name="dob" id="dob"> <br><br>
-        gender : Male: <input type="radio" name="gender" id="male" value="male">
-                 Female: <input type="radio" name="gender" id="female" value="female">
-                 Others: <input type="radio" name="gender" id="others" value="others"><br><br>
-        Department:
-        <select name="department" id="department">
-            <option value="---select---">---select---</option>
-            <option value="CSE">CSE</option>
-            <option value="ECE">ECE</option>
-            <option value="EEE">EEE</option>
-        </select><br><br>
-        Language_Known
+    <!-- STUDENT FORM -->
 
-        Tamil: <input type="checkbox" name="language_known" value="tamil" id="tamil">
-        English :<input type="checkbox" name="language_known" value="english" id="english">
-        Hindi: <input type="checkbox" name="language_known" value="hindi" id="hindi"><br><br>
+    <div class="form-card">
 
-        mobileno : <input type="text" name="mobileno" id="mobileno"><br><br>
-        Email: <input type="email" name="email" id="email"><br><br>
-        address : <textarea name="address" id="address"></textarea><br><br>
-        photo: <input type="file" name="photo" id="photo" accept="image/* " onchange="preview_photo()"><br><br>
+        <div class="form-card-header">
 
-        <img src="{% static 'images/empty_user_image.jpg' %}" alt="" id="preview" srcset="" width="150" height="150">
+            <h5>
+                <i class="fa-solid fa-address-card text-primary me-2"></i>
+                Student Information
+            </h5>
 
-        <input type="submit" value="save">
-    </form>
+            <p>Enter student details to register a new student.</p>
 
-    <script>
-        function preview_photo()
-        {
-            const file=document.getElementById('photo').files[0];
-            const preview=document.getElementById('preview');
-            if(file)
-            {
-                preview.src=URL.createObjectURL(file);
+        </div>
+
+
+        <form action="" method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+
+            <!-- ROW 1 -->
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Student Name <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+
+                        <input type="text"
+                               name="name"
+                               id="name"
+                               class="form-control"
+                               placeholder="Enter student name"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Date of Birth <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-calendar"></i>
+                        </span>
+
+                        <input type="date"
+                               name="dob"
+                               id="dob"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GENDER -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label d-block">
+                        Gender <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="d-flex gap-4 mt-2">
+
+                        <div class="form-check">
+
+                            <input type="radio"
+                                   name="gender"
+                                   id="male"
+                                   value="male"
+                                   class="form-check-input"
+                                   required>
+
+                            <label class="form-check-label" for="male">
+                                Male
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-check">
+
+                            <input type="radio"
+                                   name="gender"
+                                   id="female"
+                                   value="female"
+                                   class="form-check-input">
+
+                            <label class="form-check-label" for="female">
+                                Female
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-check">
+
+                            <input type="radio"
+                                   name="gender"
+                                   id="others"
+                                   value="others"
+                                   class="form-check-input">
+
+                            <label class="form-check-label" for="others">
+                                Others
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Department <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </span>
+
+                        <select name="department"
+                                id="department"
+                                class="form-select"
+                                required>
+
+                            <option value="">--- Select Department ---</option>
+
+                            <option value="CSE">CSE</option>
+
+                            <option value="ECE">ECE</option>
+
+                            <option value="EEE">EEE</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- LANGUAGE -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label d-block">
+                        Languages Known
+                    </label>
+
+                    <div class="d-flex flex-wrap gap-4 mt-2">
+
+                        <div class="form-check">
+
+                            <input type="checkbox"
+                                   name="language_known"
+                                   value="tamil"
+                                   id="tamil"
+                                   class="form-check-input">
+
+                            <label class="form-check-label" for="tamil">
+                                Tamil
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-check">
+
+                            <input type="checkbox"
+                                   name="language_known"
+                                   value="english"
+                                   id="english"
+                                   class="form-check-input">
+
+                            <label class="form-check-label" for="english">
+                                English
+                            </label>
+
+                        </div>
+
+
+                        <div class="form-check">
+
+                            <input type="checkbox"
+                                   name="language_known"
+                                   value="hindi"
+                                   id="hindi"
+                                   class="form-check-input">
+
+                            <label class="form-check-label" for="hindi">
+                                Hindi
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MOBILE -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Mobile Number <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-phone"></i>
+                        </span>
+
+                        <input type="text"
+                               name="mobileno"
+                               id="mobileno"
+                               class="form-control"
+                               placeholder="Enter mobile number"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Email Address <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-envelope"></i>
+                        </span>
+
+                        <input type="email"
+                               name="email"
+                               id="email"
+                               class="form-control"
+                               placeholder="Enter email address"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="col-md-12">
+
+                    <label class="form-label">
+                        Address
+                    </label>
+
+                    <textarea name="address"
+                              id="address"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Enter student address"></textarea>
+
+                </div>
+
+
+                <!-- PHOTO -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Student Photo
+                    </label>
+
+                    <div class="input-group mb-3">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-image"></i>
+                        </span>
+
+                        <input type="file"
+                               name="photo"
+                               id="photo"
+                               class="form-control"
+                               accept="image/*"
+                               onchange="preview_photo()">
+
+                    </div>
+
+
+                    <div class="photo-preview-box">
+
+                        <img src="{% static 'images/empty_user_image.jpg' %}"
+                             alt="Student Photo"
+                             id="preview">
+
+                        <p>
+                            <i class="fa-solid fa-cloud-arrow-up me-1"></i>
+                            Upload student photograph
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- FORM BUTTONS -->
+
+            <div class="d-flex justify-content-end gap-3 mt-4 pt-4 border-top">
+
+                <a href="#"
+                   class="btn-cancel">
+
+                    <i class="fa-solid fa-xmark me-1"></i>
+                    Cancel
+
+                </a>
+
+
+                <button type="submit" class="btn-save">
+
+                    <i class="fa-solid fa-floppy-disk me-1"></i>
+                    Save Student
+
+                </button>
+
+            </div>
+
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer" id="footer">
+
+    <p>
+        © 2026 ABC College. All Rights Reserved.
+        | College Management System
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+// SIDEBAR TOGGLE
+
+const sidebarToggle = document.getElementById('sidebarToggle');
+
+const sidebar = document.getElementById('sidebar');
+
+const mainContent = document.getElementById('mainContent');
+
+const footer = document.getElementById('footer');
+
+const toggleIcon = document.getElementById('toggleIcon');
+
+
+sidebarToggle.addEventListener('click', function() {
+
+    sidebar.classList.toggle('collapsed');
+
+    mainContent.classList.toggle('expanded');
+
+    footer.classList.toggle('expanded');
+
+    if (sidebar.classList.contains('collapsed')) {
+
+        toggleIcon.classList.replace('fa-angles-left', 'fa-angles-right');
+
+        document.querySelectorAll('.sidebar-menu .collapse').forEach(function(menu) {
+
+            bootstrap.Collapse.getOrCreateInstance(menu, {
+                toggle: false
+            }).hide();
+
+        });
+
+    }
+
+    else {
+
+        toggleIcon.classList.replace('fa-angles-right', 'fa-angles-left');
+
+    }
+
+});
+
+
+// SIDEBAR SUBMENU
+
+document.querySelectorAll('.sidebar-menu .collapse').forEach(function(menu) {
+
+    menu.addEventListener('show.bs.collapse', function() {
+
+        document.querySelectorAll('.sidebar-menu .collapse').forEach(function(otherMenu) {
+
+            if (otherMenu !== menu) {
+
+                bootstrap.Collapse.getOrCreateInstance(otherMenu, {
+                    toggle: false
+                }).hide();
+
             }
+
+        });
+
+    });
+
+});
+
+
+// PHOTO PREVIEW
+
+function preview_photo() {
+
+    const file = document.getElementById('photo').files[0];
+
+    const preview = document.getElementById('preview');
+
+    if (file) {
+
+        if (!file.type.startsWith('image/')) {
+
+            alert('Please select an image file.');
+
+            document.getElementById('photo').value = '';
+
+            return;
+
         }
-    </script>
+
+        preview.src = URL.createObjectURL(file);
+
+    }
+
+}
+
+</script>
+
 </body>
 </html>

@@ -9,6 +9,9 @@ from.models import *
 
 User=get_user_model() #'custom_user'
 
+def index(reuqest):
+     return render(reuqest,'index.html')
+
 def user_register(request):
     if request.method=="POST":
         username=request.POST.get("username")
@@ -22,7 +25,7 @@ def user_register(request):
             return render(request,'custom_user/user_register.html')
 
         if User.objects.filter(username=username).exists():
-            print('hai error')
+            
             messages.error(request,'User Name Already Exists')
             return render(request,'custom_user/user_register.html')
 
@@ -63,7 +66,6 @@ def save_student_model(request):
         try:
             with transaction.atomic():
                 last_student=student_model.objects.order_by('-regno').first()
-               
                 if last_student:
                     regno=last_student.regno+1
                 else:
@@ -79,7 +81,11 @@ def save_student_model(request):
                 address=request.POST.get('address')
                 photo=request.FILES.get('photo')
 
+                user=User.objects.create_user(username=str(regno),password=name,role='student')
+                print(user.id)
+
                 student=student_model(
+                    user=user,
                     regno=regno,
                     name=name,
                     dob=dob,
@@ -92,9 +98,6 @@ def save_student_model(request):
                     photo=photo
                 )
                 student.save()
-                
-                user=User.objects.create_user(username=str(regno),password=name,role='student')
-                student.user=user
                 
                 messages.success(request,'Student Details saved Successfully')
                 return redirect('admin_dashboard')
@@ -124,14 +127,20 @@ def update_student_model(request,id):
         return redirect('list_all_student_model')
      return render(request,'student/update_student_model.html',{'data':data})
 #-------------------------------------------------------------------
-def delete_student_model(request,id):
-     data=student_model.objects.get(id=id)
-     with transaction.atomic():
-          if data.user:
-               data.user.delete()
-     data.delete()
-     messages.success(request,'Student Details are Deleted Successfully')
-     return redirect('list_all_student_model')
+def delete_student_model(request, id):
+    with transaction.atomic():
+        data =student_model.objects.get(id=id)
+        photo = data.photo
+        user = data.user
+        if user:
+            user.delete()
+        data.delete()
+
+        if photo:
+            photo.delete(save=False)
+    
+    messages.success(request,'Student Details are Deleted Successfully')
+    return redirect('list_all_student_model')
 
      
 

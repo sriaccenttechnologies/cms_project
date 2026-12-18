@@ -24,7 +24,8 @@ from myapp import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("__reload__/", include("django_browser_reload.urls")),
-
+    path('',views.index,name='index'),
+#----------------------------------------------------------------
     path('user_register/',views.user_register,name='user_register'),
     path('user_login/',views.user_login,name='user_login'),
     path('user_logout/',views.user_logout,name='user_logout'),
