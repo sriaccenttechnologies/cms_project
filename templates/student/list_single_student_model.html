@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Academic_year : {{data.academic_year}}</p>
+    <p>Name : {{data.name}}</p>
+    <p>Dob : {{data.dob|date:'d-m-Y'}}</p>
+    <p>Gender : {{data.gender}}</p>
+    <p>Deparment : {{data.department}}</p>
+    <p>Year : {{data.year}}</p>
+    <p>Language Known  : {{data.language_known}}</p>
+    <p>Mobileno : {{data.mobileno}}</p>
+    <p> Email: {{data.email}}</p>
+    <p> Address: {{data.address}}</p>
+    <p> Photo:
+        {% if data.photo %}
+                
+                <img src="{{data.photo.url}}" alt="" srcset="" width="100" height="100">
+        {% endif %}
+    </p>
+    <a href="/list_all_student_model">Back</a>
+</body>
+</html>

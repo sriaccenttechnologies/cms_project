@@ -780,8 +780,26 @@ body {
 
             <div class="row g-4">
 
-                <div class="col-md-6">
 
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Academic year <span class="text-danger">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+
+                        <select name="academic_year" id="academic_year" class="form-select">
+                            <option value="2026-2027">2026-2027</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="col-md-6">
                     <label class="form-label">
                         Student Name <span class="text-danger">*</span>
                     </label>
@@ -798,9 +816,7 @@ body {
                                class="form-control"
                                placeholder="Enter student name"
                                required>
-
                     </div>
-
                 </div>
 
 
@@ -890,34 +906,47 @@ body {
                 <!-- DEPARTMENT -->
 
                 <div class="col-md-6">
-
                     <label class="form-label">
                         Department <span class="text-danger">*</span>
                     </label>
-
                     <div class="input-group">
-
                         <span class="input-group-text">
                             <i class="fa-solid fa-building-columns"></i>
                         </span>
-
                         <select name="department"
                                 id="department"
                                 class="form-select"
                                 required>
-
                             <option value="">--- Select Department ---</option>
-
                             <option value="CSE">CSE</option>
-
                             <option value="ECE">ECE</option>
-
                             <option value="EEE">EEE</option>
-
                         </select>
-
                     </div>
+                </div>
 
+
+                <!-- year -->
+
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Year <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </span>
+                        <select name="year"
+                                id="year"
+                                class="form-select"
+                                required>
+                            <option value="">--- Select Year ---</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
                 </div>
 
 
@@ -983,26 +1012,20 @@ body {
                 <!-- MOBILE -->
 
                 <div class="col-md-6">
-
                     <label class="form-label">
                         Mobile Number <span class="text-danger">*</span>
                     </label>
-
                     <div class="input-group">
-
                         <span class="input-group-text">
                             <i class="fa-solid fa-phone"></i>
                         </span>
-
                         <input type="text"
                                name="mobileno"
                                id="mobileno"
                                class="form-control"
                                placeholder="Enter mobile number"
                                required>
-
                     </div>
-
                 </div>
 
 

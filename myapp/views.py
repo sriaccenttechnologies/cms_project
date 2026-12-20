@@ -59,7 +59,7 @@ def admin_dashboard(request):
 
 def student_dashboard(request):
     return render(request,'student/student_dashboard.html')
-
+#---------------------------student_module(start)-------------------------------
 #----------------------------------------------
 def save_student_model(request):
      if request.method=="POST":
@@ -71,10 +71,12 @@ def save_student_model(request):
                 else:
                     regno=1001
 
+                academic_year=request.POST.get('academic_year')
                 name=request.POST.get('name')
                 dob=request.POST.get('dob')
                 gender=request.POST.get('gender')
                 department=request.POST.get('department')
+                year=request.POST.get('year')
                 language_known=request.POST.getlist('language_known')
                 mobileno=request.POST.get('mobileno')
                 email=request.POST.get('email')
@@ -86,11 +88,13 @@ def save_student_model(request):
 
                 student=student_model(
                     user=user,
+                    academic_year=academic_year,
                     regno=regno,
                     name=name,
                     dob=dob,
                     gender=gender,
                     department=department,
+                    year=year,
                     language_known=language_known,
                     mobileno=mobileno,
                     email=email,
@@ -105,18 +109,17 @@ def save_student_model(request):
              messages.error(request,str(e))
              
      return render(request,'student/save_student_model.html')
-#--------------------------------------------------------------------
-def  list_all_student_model(request):
-     data=student_model.objects.all()
-     return render(request,'student/list_all_student_model.html',{'data':data})
+
 #-------------------------------------------------------------------
 def update_student_model(request,id):
      data=student_model.objects.get(id=id)
      if request.method=="POST":
+        data.academic_year=request.POST.get('academic_year')
         data.name=request.POST.get('name')
         data.dob=request.POST.get('dob')
         data.gender=request.POST.get('gender')
         data.department=request.POST.get('department')
+        data.year=request.POST.get('year')
         data.language_known=request.POST.getlist('language_known')
         data.mobileno=request.POST.get('mobileno')
         data.email=request.POST.get('email')
@@ -141,8 +144,24 @@ def delete_student_model(request, id):
     
     messages.success(request,'Student Details are Deleted Successfully')
     return redirect('list_all_student_model')
+#--------------------------------------------------------------------
+def  list_all_student_model(request):
+     data=student_model.objects.all()
+     return render(request,'student/list_all_student_model.html',{'data':data})
+#--------------------------------------------------------------------
+def list_single_student_model(request,id):
+     data=student_model.objects.get(id=id)
+     return render(request,'student/list_single_student_model.html',{'data':data})
+#---------------------------student_module(end)-------------------------------
 
-     
+
+#---------------------------exam_module(start)-------------------------------
+def  save_exam_mark(request):
+     return render(request,'exam/save_exam_mark.html')
+
+#---------------------------exam_module(end)-------------------------------
+
+
 
 
 

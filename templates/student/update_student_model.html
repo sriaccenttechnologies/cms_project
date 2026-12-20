@@ -20,6 +20,7 @@
     <h2>Update Student Information</h2>
     <form action="" method="post" enctype="multipart/form-data">
         {% csrf_token %}
+        Academic_year: <input type="text" name="academic_year" id="academic_year" value="{{data.academic_year}}"> <br><br>
         Name: <input type="text" name="name" id="name" value="{{data.name}}"> <br><br>
         dob : <input type="date" name="dob" id="dob" value="{{data.dob|date:'Y-m-d'}}"> <br><br>
         gender : Male: <input type="radio" name="gender" id="male" value="male"  {%  if data.gender == 'male'   %}checked {%  endif  %} >
@@ -32,8 +33,18 @@
             <option value="ECE" {%  if data.department == 'ECE'   %}selected {%  endif  %}>ECE</option>
             <option value="EEE" {%  if data.department == 'EEE'   %}selected {%  endif  %}>EEE</option>
         </select><br><br>
-        Language_Known
 
+        year:
+        <select name="year" id="year">
+            <option value="---select---">---select---</option>
+            <option value="1"  {%  if data.year == 1   %}selected {%  endif  %}>1</option>
+            <option value="2" {%  if data.year == 2   %}selected {%  endif  %}>2</option>
+            <option value="3" {%  if data.year == 3   %}selected {%  endif  %}>3</option>
+            <option value="4" {%  if data.year == 4   %}selected {%  endif  %}>4</option>
+        </select><br><br>
+
+
+        Language_Known
         Tamil: <input type="checkbox" name="language_known" value="tamil" id="tamil" {%  if 'tamil' in data.language_known   %}checked {%  endif  %}>
         English :<input type="checkbox" name="language_known" value="english" id="english" {%  if 'english' in data.language_known   %}checked {%  endif  %}>
         Hindi: <input type="checkbox" name="language_known" value="hindi" id="hindi" {%  if 'hindi' in data.language_known   %}checked {%  endif  %}><br><br>
